@@ -1,0 +1,64 @@
+Project Overview
+
+Exile is a system-driven application platform designed to streamline and automate the process for students applying to study abroad. It removes fragmented workflows by tracking, managing, and optimizing the application lifecycle from initial document ingestion to university submission.
+
+Core Architecture
+
+The system is built around three core pillars:
+
+Document Lifecycle Engine:Automated validation, versioning, and parsing of academic transcripts, test scores, and personal statements.
+
+Application State Machine:A strict pipeline tracking student states (e.g., Ingestion, Review, Ready, Submitted, Visa Processing) preventing invalid state transitions.
+
+Partner Routing Matrix:Dynamically maps applicant profiles against university entry criteria to minimize rejection rates.
+
+
+
+Technical Stack
+
+The platform leverages a modern, type safe JavaScript/TypeScript ecosystem optimized for rapid execution, real time updates, and robust database management.
+
+| Layer | Technology | Purpose |
+
+| **Frontend** | React / Next.js | Server-side rendering, optimized SEO, and robust page routing. |
+| **Styling** | Tailwind CSS / GSAP | Utility-first UI styling with high-performance, timeline-driven animations. |
+| **Backend** | NestJS | Modular, enterprise-grade architecture for scalable API endpoints. |
+| **Database ORM** | Prisma | Type-safe database queries and automated schema migrations. |
+
+
+System Requirements & Setup
+
+To spin up the development environment locally, clone the repository and execute the following sequence:
+
+1. **Environment Configuration:** Step 1.
+Create a `.env` file in the root directory. Populate the required keys for your local database connection and authentication provider tokens.
+
+
+2. **Install Dependencies:** Step 2.
+Run `npm install` to resolve and pull down all required packages across the monorepo workspace.
+
+
+3. **Prisma Schema Initialization:** Step 3.
+Run `npx prisma db push` to sync your local database with the current Prisma schema, then execute `npx prisma generate` to build the type-safe client.
+
+
+4. **Launch Development Server:** Step 4.
+Execute `npm run dev` to launch the Next.js frontend and NestJS backend concurrently in watch mode.
+
+
+---
+
+## Development Roadmap
+
+The development trajectory covers database structure validation through full automation.
+
+* Q1: Phase 1: Schema Definition
+Finalizing the relational database models for Users, Applications, and Institutions using Prisma. Establishing relational integrity rules.
+
+
+* Q2: Phase 2: Core API & State Machine
+Building the NestJS backend controllers. Implementing the state validation middleware to enforce application tracking progression rules.
+
+
+* Q3: Phase 3: Frontend Integration & Animations
+Connecting the Next.js interface to the backend. Implementing smooth dashboard transitions and multi-step forms utilizing GSAP timelines.
